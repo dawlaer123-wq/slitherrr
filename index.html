@@ -95,22 +95,31 @@ input[type=range]{padding:0;width:46%}
 .ghost{color:#bce6ed;background:#ffffff0b;border:1px solid #ffffff21;width:100%;margin-top:.7em;padding:.72em;border-radius:.75em;font-size:.94em}
 #reset{color:#ffb8a2}#reset.confirm{background:#862616}
 #result{background:#010a12a3;text-align:center;z-index:4}
-#resultBox{padding:calc(7 * var(--u)) 3% calc(8 * var(--u));width:100%;background:radial-gradient(ellipse at top,#424c27e8,transparent 68%),#0b191fe8;box-shadow:0 0 26px #0005;border-block:1px solid #d5f89b5c;animation:enter .22s ease-out}
+#resultBox{padding:calc(7 * var(--u)) 3% calc(8 * var(--u));width:100%;background:linear-gradient(#143a43ec,#081d29ee);box-shadow:0 0 26px #0005;border-block:1px solid #d5f89b5c;animation:enter .22s ease-out}
 @keyframes enter{from{opacity:0;transform:translateY(10px)}}
 #seal{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(#eeffb8,#c9fa52);font-size:calc(10 * var(--u));padding:.46em;border-radius:50%;color:#18310f;box-shadow:0 0 0 6px #dfff982c,0 0 45px #c5ff519c}
-#result.loss #seal{background:linear-gradient(#ffab77,#ff604e);color:#370d19;box-shadow:0 0 0 6px #ffa08933,0 0 45px #ff70435c}
-#result.loss #resultBox,#result.pause #resultBox{background:linear-gradient(#143a43ec,#081d29ee)}
+#result.finish{background:rgba(0,5,4,.65);backdrop-filter:none;-webkit-backdrop-filter:none;animation:fadeIn .24s ease-out}
+#finishBack{position:absolute;inset:0;width:100%;height:100%;cursor:default}
+#again{position:relative;width:min(93%,calc(93 * var(--u)));aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(244,208,12,.075) 48%,rgba(255,215,34,.10) 63%,rgba(255,220,48,.23) 70%,rgba(255,227,71,.34) 71%);box-shadow:inset 0 0 calc(4 * var(--u)) #ffe54640,0 0 calc(1.2 * var(--u)) #ffe6441a;animation:showScore .32s cubic-bezier(.16,.88,.28,1.14)}
+#again::before,#again::after{content:"";position:absolute;left:22%;right:22%;height:max(1px,calc(.32 * var(--u)));background:linear-gradient(90deg,#ffef8640,#fff3aa8c,#ffef8640)}
+#again::before{top:36%}#again::after{bottom:36%}
+#sum{white-space:nowrap;line-height:1;font-family:Arial,sans-serif;font-weight:700;font-variant-numeric:tabular-nums;color:#fff10e;text-shadow:0 .035em .075em #291c00b3;letter-spacing:-.018em}
+@keyframes showScore{from{transform:scale(.84);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 #resultTitle{font-size:calc(5 * var(--u));margin:1em 0 .14em;color:#fff;font-weight:800}
-#sum{font-size:calc(11.6 * var(--u));font-weight:1000;color:#f4ffce;letter-spacing:-.04em;line-height:1.3;overflow-wrap:anywhere}
+#pauseSum{font-size:calc(11.6 * var(--u));font-weight:1000;color:#f4ffce;letter-spacing:-.04em;line-height:1.3;overflow-wrap:anywhere}
 #resultNav{display:flex;justify-content:center;align-items:center;gap:3%;margin-top:calc(6 * var(--u))}
-#again{font-size:calc(4.9 * var(--u));height:calc(13 * var(--u));width:57%;border-radius:calc(4 * var(--u))}
-#again svg{fill:none;stroke-width:2.8}
+#resume{font-size:calc(4.9 * var(--u));height:calc(13 * var(--u));width:57%;border-radius:calc(4 * var(--u))}
+#resume svg{fill:none;stroke-width:2.8}
 #back,#adjust{font-size:calc(5.4 * var(--u));width:calc(12.2 * var(--u));height:calc(12.2 * var(--u));padding:0;border-radius:30%}
 #alert{position:absolute;bottom:22%;left:10%;width:80%;text-align:center;z-index:8;background:#112931f5;border:1px solid #578993;padding:.8em;border-radius:1em;font-size:calc(3.5 * var(--u));pointer-events:none}
 @media(max-aspect-ratio:1/2){#home{background-size:100% 100%,100% 94%;background-repeat:no-repeat}#launcher{bottom:calc(6% + var(--bottom)*.5)}#play{margin-block:calc(7 * var(--u))}}
 @media(min-aspect-ratio:63/100) and (max-aspect-ratio:3/4) and (pointer:coarse){#launcher{bottom:3%}#play{margin-block:calc(4 * var(--u))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
+<!-- Обложка создана встроенным ImageGen. Промпт:
+Use case: stylized-concept. A polished original key art illustration including the game logo for the upper part of a mobile arcade game title screen, portrait 9:16. A richly saturated tropical jungle adventure. Spectacular AAA casual game 3D render with appealing curved forms, crisp graphic edges, warm highlights, cool shadows, highly art directed. Composition is crucial. A big two-line perfectly legible ENGLISH game logo centered in the UPPER third, width 70%, top at 7% and bottom at 30%. Text exactly "ORO" in shiny chunky golden yellow 3D letters on the first line and "RUSH" in chunky bright ivory white letters with icy turquoise bottom bevels in second line. Forward slant, extra thick deep midnight teal extrusion and dark outlines and glints, playful bold rounded type. Only these seven letters. A few tropical leaves behind the logo. Below logo a single adorable chubby glossy smooth tubular cartoon arcade WORM mascot gliding in a curved coil from left towards right, dynamically leaping to catch a big sparkling raised gold coin. Its cute head has two HUGE googly white eyes with dark shining black pupils looking at the coin on the right, and a tiny happy smile. The worm is a single legless continuous smooth colorful tube, its skin the Venezuelan flag pattern wrapped ALONG its length, golden yellow back, a vivid royal-blue continuous side stripe along the whole body with a few small white five-point stars, and bright scarlet red underside. Head and eyes are yellow on top. Strong flowing curvy S silhouette with dynamic foreshortening. Clear, readable. A few flying embossed glinting gold coins around it. Mascot centered at 44% of canvas height, above the midpoint, all of its body and the coins are in the TOP 59 percent of the canvas. Background: distant turquoise waterfalls and misty green tropical rainforest valley in radiant golden shafts of sunlight, framing broad jungle leaves, subtle ancient stone jungle temple ruins. Vivid jungle greens, rich aqua, teal. Bottom 40% of canvas is entirely quiet dark deep petrol teal shaded forest pool with very subtle rippling water receding into deep blue teal shadow, plants framing edges only, empty space for future controls. No UI, no buttons, no writing besides ORO RUSH, no human, no animals besides the one cartoon worm, no limbs, no visible tongue, no border. Beautiful premium finished game art.
+-->
 </head>
 <body>
 <main id="app" aria-label="Oro Rush">
@@ -137,10 +146,12 @@ input[type=range]{padding:0;width:46%}
  </div>
 </section>
 <section id="result" class="shade full" hidden>
- <div id="resultBox"><div id="seal"></div><h2 id="resultTitle"></h2><div id="sum"></div>
+ <button id="finishBack" hidden></button>
+ <button id="again" hidden><span id="sum"></span></button>
+ <div id="resultBox" hidden><div id="seal" data-icon="pause"></div><h2 id="resultTitle"></h2><div id="pauseSum"></div>
  <div id="resultNav">
   <button class="secondary" id="back" aria-label="В меню" data-icon="home"></button>
-  <button class="cta" id="again"></button>
+  <button class="cta" id="resume"></button>
   <button class="secondary" id="adjust" aria-label="Настройки" data-icon="gear"></button>
  </div></div>
 </section>
@@ -162,6 +173,7 @@ input[type=range]{padding:0;width:46%}
  <nav class="tabs" aria-label="Разделы настроек"></nav>
  <div id="scroll">
   <div class="page">
+   <label>Язык во время игры<select id="lang"><option value="ru" lang="ru">Русский</option><option value="es" lang="es">Español</option><option value="en" lang="en">English</option></select></label>
    <h3>Баланс и выход</h3>
    <label>Валюта<input id="currency" maxlength="24" autocomplete="off" placeholder="Bs"></label>
    <label>Стартовый баланс<input id="initial" type="number" min="0" max="999999999" step="1" required></label>
@@ -227,10 +239,26 @@ const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[k]+'</svg>';
 document.querySelectorAll('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.icon)));
 const names=['Венесуэла','Колумбия','Коста-Рика','Парагвай','Бразилия','Аргентина','Мексика','Чили','Перу','Панама'];
 const ids=names.map((_,i)=>i);
-const defaults=()=>({currency:'Bs',initial:50,goal:100000,value:134,loot:1,skin:0,bots:16,speed:340,turn:360,mult:1.75,cost:12,pool:[...ids],theme:0,size:3650,spores:true,ground:[0],force:false,audio:true,volume:55,bg:''});
+const messages={
+ ru:{line:'К зелёной линии',locked:v=>'Для выхода нужно '+v,pause:'Пауза',resume:'Продолжить',menu:'В меню',settings:'Настройки',again:'Новая игра',win:'Победа',loss:'Столкновение',arena:'Игровая арена',bar:'Трижды нажмите для настроек',stick:'Джойстик',boost:'Ускорение'},
+ es:{line:'Hacia la línea verde',locked:v=>'Necesitas '+v+' para salir',pause:'Pausa',resume:'Continuar',menu:'Menú',settings:'Ajustes',again:'Jugar de nuevo',win:'Victoria',loss:'Choque',arena:'Arena de juego',bar:'Toca tres veces para ver los ajustes',stick:'Joystick',boost:'Acelerar'},
+ en:{line:'To the green line',locked:v=>'You need '+v+' to exit',pause:'Paused',resume:'Resume',menu:'Main menu',settings:'Settings',again:'Play again',win:'Victory',loss:'Collision',arena:'Game arena',bar:'Tap three times for settings',stick:'Joystick',boost:'Boost'}
+};
+const defaults=()=>({lang:'ru',currency:'Bs',initial:50,goal:100000,value:134,loot:1,skin:0,bots:16,speed:340,turn:360,mult:1.75,cost:12,pool:[...ids],theme:0,size:3650,spores:true,ground:[0],force:false,audio:true,volume:55,bg:''});
 const storeKey='oroRush.v1';
 let cfg=defaults(), alertTimer;
 try{Object.assign(cfg,JSON.parse(localStorage.getItem(storeKey)||'{}'))}catch(e){}
+if(!['ru','es','en'].includes(cfg.lang))cfg.lang='ru';
+function localizeGame(){
+ const m=messages[cfg.lang];
+ for(const [id,key] of Object.entries({world:'arena',hudHit:'bar',stick:'stick',boost:'boost',back:'menu',adjust:'settings',finishBack:'menu'})){
+  $(id).lang=cfg.lang;$(id).setAttribute('aria-label',m[key])
+ }
+ $('result').lang=cfg.lang;
+ $('resultTitle').textContent=m.pause;
+ $('resume').innerHTML=icon('play')+m.resume
+}
+localizeGame();
 function notify(s){$('alert').textContent=s;$('alert').hidden=false;clearTimeout(alertTimer);alertTimer=setTimeout(()=>$('alert').hidden=true,3600)}
 function persist(){try{localStorage.setItem(storeKey,JSON.stringify(cfg))}catch(e){notify('Нет доступа к хранилищу. Настройки действуют до закрытия страницы.')}}
 const num=x=>String(max(0,floor(x))).replace(/\B(?=(\d{3})+(?!\d))/g,'.'), money=x=>num(x)+' '+cfg.currency;
@@ -588,6 +616,7 @@ function river(nodes,count,worth,explode=true){
    let cx=x-dy*off+dx*f,cy=y+dx*off+dy*f;
    let v=round(remaining/(N-index));remaining-=v;index++;
    let force=explode?rand(13,38):0,vel=k*force,jit=explode?rand(-17,17):0;
+   if(!explode&&(cx<14||cx>cfg.size-14||cy<14||cy>cfg.size-14))continue;
    addCoin(clamp(cx,14,cfg.size-14),clamp(cy,14,cfg.size-14),v,13.3,-dy*vel+dx*jit,dx*vel+dy*jit,0,explode?1:2)
   }
  }
@@ -684,6 +713,7 @@ function move(w,dt){
  let target=cfg.speed*(h?1:.78+.055*sin(w.id))*(boost?cfg.mult:1);
  w.v+=(target-w.v)*(1-exp(-dt*16));
  let turn=cfg.turn*PI/180*clamp(43/w.r,.79,1.32)*(boost?1.26:1)*(h?1:.75);
+ turn=min(turn,w.v/(w.r*1.08));
  w.a=wrap(w.a+clamp(wrap(w.aim-w.a),-turn*dt,turn*dt));
  let ox=w.x,oy=w.y;w.x+=cos(w.a)*w.v*dt;w.y+=sin(w.a)*w.v*dt;
  let s=cfg.size,open=h&&w.score>=cfg.goal;
@@ -783,7 +813,9 @@ let ticks=0;
 function step(dt){
  if(state==='exit'||state==='dying'){
   if(state==='exit'){
-   let d=player.v*dt*.69,dx=cos(player.a),dy=sin(player.a);
+   let d=min(player.v,player.r*6)*dt*.6*(exitTimer/.26),dx=cos(player.a),dy=sin(player.a);
+   cam.x+=(clamp(player.x,0,cfg.size)-cam.x)*(1-exp(-dt*13));
+   cam.y+=(clamp(player.y,0,cfg.size)-cam.y)*(1-exp(-dt*13));
    player.x+=dx*d;player.y+=dy*d;player.walk+=d;
    while(player.walk>=stepLen){
     player.walk-=stepLen;player.path.unshift({x:player.x-dx*player.walk,y:player.y-dy*player.walk});player.path.pop()
@@ -923,6 +955,7 @@ function renderWorld(){
  c.save();c.scale(z,z);c.translate(-ox,-oy);
  c.save();c.beginPath();c.rect(0,0,s,s);c.clip();
  c.fillStyle=pattern||'#555e54';c.fillRect(ox-1,oy-1,rr-ox+2,bb-oy+2);
+ groundFlags(ox,oy,rr,bb);
  if(cfg.spores)for(let [x,y,t,f] of spores){
   if(x<ox-30||x>rr+30||y<oy-30||y>bb+30)continue;
   let a=sin(sceneTime*2.65+t),size=f*(18+3.4*a);c.globalAlpha=.76+.22*a;c.drawImage(red,x-size,y-size,size*2,size*2)
@@ -954,6 +987,7 @@ function renderWorld(){
   c.globalAlpha=1-a.age/a.life;star(c,a.x,a.y,a.r,'#fff480',a.age*6,4)
  }
  c.globalAlpha=1;
+ if(['exit','dying','win','loss'].includes(state)){c.restore();return}
  c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
  for(let i=0;i<texts.length;i++){
   let t=texts[i],k=t.age/.72,fs=24/z**.45*(1-.41*k+sin(min(PI,k*15))*.105);
@@ -987,13 +1021,13 @@ function hud(){
  c.fillStyle='#f1ffff';c.textAlign='left';c.fillText(a,x+16,top+28,left+1);
  c.fillStyle=open?'#aeff8c':'#ffe6a0';c.textAlign='right';c.fillText(b,x+w-16,top+28,right+1);
  if(open){
-  let ds=[player.y,cfg.size-player.x,cfg.size-player.y,player.x],i=ds.indexOf(min(...ds)),txt='К зелёной линии';
+  let ds=[player.y,cfg.size-player.x,cfg.size-player.y,player.x],i=ds.indexOf(min(...ds)),txt=messages[cfg.lang].line;
   c.font=font(21,800);let span=c.measureText(txt).width+72;
   box(c,W/2-span/2,top+69,span,45,23,'#07291eed','#73d6a77a',1.4);
   c.fillStyle='#d5ffe8';c.textAlign='center';c.fillText(txt,W/2+15,top+91);
   c.translate(W/2-span/2+26,top+91);c.rotate(i*PI/2);c.strokeStyle='#b8ffd6';c.lineWidth=3;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(0,10);c.lineTo(0,-10);c.moveTo(-7,-3);c.lineTo(0,-10);c.lineTo(7,-3);c.stroke()
  }else if(clock<wallCooldown){
-  let msg='Для выхода нужно '+money(cfg.goal);c.font=font(19,800);
+  let msg=messages[cfg.lang].locked(money(cfg.goal));c.font=font(19,800);
   let sw=min(W-56,c.measureText(msg).width+36);box(c,(W-sw)/2,top+68,sw,42,18,'#071e26e8');
   c.fillStyle='#fff3c1';c.textAlign='center';c.fillText(msg,W/2,top+88,sw-24)
  }
@@ -1049,19 +1083,29 @@ function menu(){
  $('home').hidden=false;picker();showSound()
 }
 function result(type){
- state=type;clearInput();controls();let won=type==='win',pause=type==='pause';
- $('result').hidden=false;$('result').className='shade full '+type;
- $('seal').innerHTML=icon(won?'ok':pause?'pause':'x');
- $('resultTitle').textContent=won?'Победа! Ваш выигрыш':pause?'Пауза':'Столкновение!';
- $('sum').textContent=money(player.score);
- $('sum').style.fontSize='calc('+min(11.6,140/$('sum').textContent.length)+' * var(--u))';
- $('again').innerHTML=icon(pause?'play':'retry')+(won?'Новая игра':pause?'Продолжить':'Ещё раз')
+ state=type;clearInput();controls();
+ const pause=type==='pause',m=messages[cfg.lang];
+ $('result').className='shade full '+(pause?'pause':'finish '+type);
+ $('resultBox').hidden=!pause;
+ $('again').hidden=$('finishBack').hidden=pause;
+ if(pause){
+  $('pauseSum').textContent=money(player.score);
+  $('pauseSum').style.fontSize='calc('+min(11.6,140/$('pauseSum').textContent.length)+' * var(--u))'
+ }else{
+  const score=String(max(0,floor(player.score)));
+  $('sum').textContent=score;
+  $('sum').style.fontSize='calc('+min(15.1,129/score.length)+' * var(--u))';
+  $('again').setAttribute('aria-label',m[type]+'. '+score+'. '+m.again);
+  $('alert').hidden=true
+ }
+ $('result').hidden=false
 }
 function resume(){
  if(state!=='pause'||admin)return;
  $('result').hidden=true;state='playing';prevTime=performance.now();controls();unlock()
 }
-$('back').onclick=menu;$('again').onclick=()=>state==='pause'?resume():start();$('play').onclick=start;
+$('finishBack').onclick=$('back').onclick=menu;
+$('resume').onclick=resume;$('again').onclick=$('play').onclick=start;
 $('help').onclick=()=>{
  $('helpGoal').textContent=money(cfg.goal);
  $('controlsHelp').innerHTML=isTouch()?'Ведите <strong>джойстик</strong> в нужную сторону. Удерживайте молнию для ускорения.':'Направляйте червяка <strong>мышью</strong>. Для ускорения удерживайте левую кнопку, пробел, Shift, W или ↑. Пауза — Esc или P.';
@@ -1223,11 +1267,11 @@ $('panel').onsubmit=async e=>{
  e.preventDefault();if($('apply').disabled)return;
  let out=defaults();
  for(let id of fields){
-  let el=$(id);out[id]=el.type==='checkbox'?el.checked:id==='currency'?el.value.trim()||'Bs':+el.value
+  let el=$(id);out[id]=el.type==='checkbox'?el.checked:id==='currency'?el.value.trim()||'Bs':id==='lang'?el.value:+el.value
  }
  for(let id of ['pool','ground'])out[id]=Array.from($(id).querySelectorAll('input:checked'),el=>+el.value);
  if(!out.pool.length&&out.bots>0){tab(1);$('notice').textContent='Выберите хотя бы одну страну или установите 0 ботов.';return}
- out.bg=draftBg;let old=cfg;cfg=out;persist();unlock();setVolume();showSound();picker();
+ out.bg=draftBg;let old=cfg;cfg=out;persist();localizeGame();unlock();setVolume();showSound();picker();
  if(old.theme!==cfg.theme||old.bg!==cfg.bg||old.ground.join()!==cfg.ground.join()){
   $('apply').disabled=true;await prepareMap();$('apply').disabled=false
  }
@@ -1251,10 +1295,3 @@ setTimeout(()=>{if(!pattern)prepareMap()},100);
 </script>
 </body>
 </html>
-
-   if(!explode&&(cx<14||cx>cfg.size-14||cy<14||cy>cfg.size-14))continue;
- turn=min(turn,w.v/(w.r*1.08));
- groundFlags(ox,oy,rr,bb);
-<!-- Обложка создана встроенным ImageGen. Промпт:
-Use case: stylized-concept. A polished original key art illustration including the game logo for the upper part of a mobile arcade game title screen, portrait 9:16. A richly saturated tropical jungle adventure. Spectacular AAA casual game 3D render with appealing curved forms, crisp graphic edges, warm highlights, cool shadows, highly art directed. Composition is crucial. A big two-line perfectly legible ENGLISH game logo centered in the UPPER third, width 70%, top at 7% and bottom at 30%. Text exactly "ORO" in shiny chunky golden yellow 3D letters on the first line and "RUSH" in chunky bright ivory white letters with icy turquoise bottom bevels in second line. Forward slant, extra thick deep midnight teal extrusion and dark outlines and glints, playful bold rounded type. Only these seven letters. A few tropical leaves behind the logo. Below logo a single adorable chubby glossy smooth tubular cartoon arcade WORM mascot gliding in a curved coil from left towards right, dynamically leaping to catch a big sparkling raised gold coin. Its cute head has two HUGE googly white eyes with dark shining black pupils looking at the coin on the right, and a tiny happy smile. The worm is a single legless continuous smooth colorful tube, its skin the Venezuelan flag pattern wrapped ALONG its length, golden yellow back, a vivid royal-blue continuous side stripe along the whole body with a few small white five-point stars, and bright scarlet red underside. Head and eyes are yellow on top. Strong flowing curvy S silhouette with dynamic foreshortening. Clear, readable. A few flying embossed glinting gold coins around it. Mascot centered at 44% of canvas height, above the midpoint, all of its body and the coins are in the TOP 59 percent of the canvas. Background: distant turquoise waterfalls and misty green tropical rainforest valley in radiant golden shafts of sunlight, framing broad jungle leaves, subtle ancient stone jungle temple ruins. Vivid jungle greens, rich aqua, teal. Bottom 40% of canvas is entirely quiet dark deep petrol teal shaded forest pool with very subtle rippling water receding into deep blue teal shadow, plants framing edges only, empty space for future controls. No UI, no buttons, no writing besides ORO RUSH, no human, no animals besides the one cartoon worm, no limbs, no visible tongue, no border. Beautiful premium finished game art.
--->
