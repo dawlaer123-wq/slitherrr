@@ -52,12 +52,15 @@ svg{display:block;width:1em;height:1em;fill:none;stroke:currentColor;stroke-widt
 #help{color:#d8f6f7;gap:.55em;font-weight:650;font-size:calc(3.65 * var(--u));padding:.35em 1em;text-shadow:0 1px 4px #002029}
 #help svg{font-size:1.25em}
 #hudHit{position:absolute;touch-action:none;left:4%;top:calc(1.4% + var(--top));width:92%;height:7%;background:transparent}
-#touch{pointer-events:none;position:absolute;bottom:calc(6% + var(--bottom));width:100%;height:calc(30 * var(--u));display:flex;align-items:center;justify-content:space-between;padding:0 7% 0 6%}
-#stick,#boost{border-radius:50%;border:2px solid #fff8;background:#102e4352;box-shadow:inset 0 0 14px #0004,0 4px 10px #0003;display:grid;place-items:center;width:calc(29 * var(--u));aspect-ratio:1;touch-action:none;pointer-events:auto}
-#nub{border:2px solid #fffb;border-radius:50%;width:45%;height:45%;background:linear-gradient(#ffffffe6,#c7fffc70);box-shadow:0 3px 5px #0004}
-#boost{width:calc(21 * var(--u));background:#0b241469;font-size:calc(11 * var(--u));border-color:#fff9aeaa}
-#boost svg{fill:#fff174;stroke:#fff9c1;stroke-width:1.4;filter:drop-shadow(0 2px 3px #884900)}
-#boost.down{background:#ffbb00aa;box-shadow:0 0 20px #ffd238ac}
+#touch{position:absolute;left:5%;bottom:calc(5% + var(--bottom));pointer-events:none}
+/* Keep the thumb target generous while drawing only a small ring and a dot. */
+#stick{position:relative;display:grid;place-items:center;width:calc(29 * var(--u));aspect-ratio:1;border-radius:50%;touch-action:none;pointer-events:auto;cursor:grab}
+#stick::before{content:"";position:absolute;inset:14%;border-radius:50%;border:1.25px solid #ffffff80;background:#0316212b;box-shadow:0 1px 3px #0002,inset 0 0 2px #0003;transition:background .14s,border-color .14s}
+#nub{position:relative;border-radius:50%;width:22%;aspect-ratio:1;background:#ffffffa8;box-shadow:0 1px 4px #0004;transition:background .14s,transform .13s ease-out}
+#stick::before,#nub{pointer-events:none}
+#stick.active{cursor:grabbing}
+#stick.active::before{border-color:#ffffffbc;background:#03162140}
+#stick.active #nub{background:#ffffffde;transition:background .12s}
 #guide,#guide .card{touch-action:pan-y}#guide .card{overflow:auto}.shade{z-index:5;display:flex;align-items:center;justify-content:center;background:#020f18a8;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .card{background:linear-gradient(160deg,#113c46fc,#041c29fc 68%);border:1px solid #649ba8;border-radius:calc(5 * var(--u));width:91%;box-shadow:0 18px 48px #0008,inset 0 1px #fff1;position:relative;max-height:92%;font-size:clamp(12px,calc(3.7 * var(--u)),20px)}
 .card h2{margin:0;font-size:1.4em;font-weight:900;letter-spacing:-.03em}
@@ -127,7 +130,6 @@ Use case: stylized-concept. A polished original key art illustration including t
 <button id="hudHit" tabindex="-1" hidden aria-label="Настройки игры. Нажмите три раза"></button>
 <div id="touch" hidden>
  <div id="stick" role="group" aria-label="Джойстик"><div id="nub"></div></div>
- <button id="boost" aria-label="Ускорение" data-icon="bolt"></button>
 </div>
 <section id="home" class="full" aria-label="Главное меню Oro Rush">
  <button id="sound" class="topbtn" aria-label="Звук"></button>
@@ -206,9 +208,9 @@ Use case: stylized-concept. A polished original key art illustration including t
   </div>
   <div class="page" hidden>
    <h3>Управление</h3>
-   <label>Всегда показывать джойстик и кнопку ускорения<input type="checkbox" id="force"></label>
-   <p>На ПК ведите мышь в нужную сторону. Ускорение — левая кнопка мыши, пробел, Shift, W или ↑. Пауза — Esc или P.</p>
-   <p>На телефоне направляйте червяка левым джойстиком. Для ускорения удерживайте молнию.</p>
+   <label>Показывать джойстик и на ПК<input type="checkbox" id="force"></label>
+   <p>На ПК направляйте червяка мышью, на телефоне — джойстиком слева внизу.</p>
+   <p>Для ускорения удерживайте пробел, Shift, W или ↑ на клавиатуре. Пауза — Esc или P.</p>
    <h3>Звук</h3>
    <label>Включить звук<input id="audio" type="checkbox"></label>
    <label>Громкость <span id="volText"></span><input id="volume" type="range" min="0" max="100"></label>
@@ -231,7 +233,7 @@ const icons={
  mute:'<path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path d="m16 9 6 6m-6 0 6-6"/>',
  left:'<path d="m15 5-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>',play:'<path d="M5 4Q5 1 8 3l12 7q3 2 0 4L8 21Q5 23 5 20Z"/>',
  help:'<circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 1 1 4.4 2.4Q12 12.5 12 13.8M12 17v.1"/>',
- bolt:'<path d="M13 1 3.8 13h6.5L9 23 20.2 9.4H13Z"/>',home:'<path d="m3 10 9-8 9 8v11h-6v-8H9v8H3Z"/>',
+ home:'<path d="m3 10 9-8 9 8v11h-6v-8H9v8H3Z"/>',
  x:'<path d="m5 5 14 14m0-14L5 19"/>',ok:'<path d="m4 12 5 5L20 6"/>',pause:'<path d="M8 5v14m8-14v14" stroke-width="4"/>',
  retry:'<path d="M4 10a8.5 8.5 0 1 1 1.7 7M4 4v6h6"/>'
 };
@@ -240,9 +242,9 @@ document.querySelectorAll('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterb
 const names=['Венесуэла','Колумбия','Коста-Рика','Парагвай','Бразилия','Аргентина','Мексика','Чили','Перу','Панама'];
 const ids=names.map((_,i)=>i);
 const messages={
- ru:{line:'К зелёной линии',locked:v=>'Для выхода нужно '+v,pause:'Пауза',resume:'Продолжить',menu:'В меню',settings:'Настройки',again:'Новая игра',win:'Победа',loss:'Столкновение',arena:'Игровая арена',bar:'Трижды нажмите для настроек',stick:'Джойстик',boost:'Ускорение'},
- es:{line:'Hacia la línea verde',locked:v=>'Necesitas '+v+' para salir',pause:'Pausa',resume:'Continuar',menu:'Menú',settings:'Ajustes',again:'Jugar de nuevo',win:'Victoria',loss:'Choque',arena:'Arena de juego',bar:'Toca tres veces para ver los ajustes',stick:'Joystick',boost:'Acelerar'},
- en:{line:'To the green line',locked:v=>'You need '+v+' to exit',pause:'Paused',resume:'Resume',menu:'Main menu',settings:'Settings',again:'Play again',win:'Victory',loss:'Collision',arena:'Game arena',bar:'Tap three times for settings',stick:'Joystick',boost:'Boost'}
+ ru:{line:'К зелёной линии',locked:v=>'Для выхода нужно '+v,pause:'Пауза',resume:'Продолжить',menu:'В меню',settings:'Настройки',again:'Новая игра',win:'Победа',loss:'Столкновение',arena:'Игровая арена',bar:'Трижды нажмите для настроек',stick:'Джойстик'},
+ es:{line:'Hacia la línea verde',locked:v=>'Necesitas '+v+' para salir',pause:'Pausa',resume:'Continuar',menu:'Menú',settings:'Ajustes',again:'Jugar de nuevo',win:'Victoria',loss:'Choque',arena:'Arena de juego',bar:'Toca tres veces para ver los ajustes',stick:'Joystick'},
+ en:{line:'To the green line',locked:v=>'You need '+v+' to exit',pause:'Paused',resume:'Resume',menu:'Main menu',settings:'Settings',again:'Play again',win:'Victory',loss:'Collision',arena:'Game arena',bar:'Tap three times for settings',stick:'Joystick'}
 };
 const defaults=()=>({lang:'ru',currency:'Bs',initial:50,goal:100000,value:134,loot:1,skin:0,bots:16,speed:340,turn:360,mult:1.75,cost:12,pool:[...ids],theme:0,size:3650,spores:true,ground:[0],force:false,audio:true,volume:55,bg:''});
 const storeKey='oroRush.v1';
@@ -251,7 +253,7 @@ try{Object.assign(cfg,JSON.parse(localStorage.getItem(storeKey)||'{}'))}catch(e)
 if(!['ru','es','en'].includes(cfg.lang))cfg.lang='ru';
 function localizeGame(){
  const m=messages[cfg.lang];
- for(const [id,key] of Object.entries({world:'arena',hudHit:'bar',stick:'stick',boost:'boost',back:'menu',adjust:'settings',finishBack:'menu'})){
+ for(const [id,key] of Object.entries({world:'arena',hudHit:'bar',stick:'stick',back:'menu',adjust:'settings',finishBack:'menu'})){
   $(id).lang=cfg.lang;$(id).setAttribute('aria-label',m[key])
  }
  $('result').lang=cfg.lang;
@@ -538,7 +540,7 @@ function coinSprite(){
 const coinArt=coinSprite();
 // Distances are world pixels. A fixed time step keeps steering and collisions independent of FPS.
 let cam={x:0,y:0,z:1},serial=0,coins=[],dead=[],flights=[],texts=[],sparks=[],exitTimer=0,enemyGrid=new Map(),lootGrid=new Map(),wallCooldown=0;
-let steer=null,mouse=null,joyId=null,boostId=null,mouseBoost=false,keys=new Set(),wonReady=false;
+let steer=null,mouse=null,joyId=null,keys=new Set(),wonReady=false;
 const stepLen=6, cellSize=128;
 const radius=v=>20.6+43*Math.pow(1-exp(-v/78000),.67);
 const lengthFor=v=>min(2760,417+4.05*sqrt(v));
@@ -697,8 +699,7 @@ function move(w,dt){
    if(dx*dx+dy*dy>185)w.aim=atan2(dy,dx)
   }
  }else if((w.brain-=dt)<=0&&w.lock<=0)think(w);
- let boost=(h?(keys.size||mouseBoost||boostId!==null):w.boostTime>0)&&(w.score>0||cfg.cost===0);
- boost=!!boost;
+ const boost=(h?keys.size>0:w.boostTime>0)&&(w.score>0||cfg.cost===0);
  if(boost!==w.burst&&h){windSound(boost);if(boost)ping(145,410,.26,.09,'triangle')}
  w.burst=boost;
  if(boost&&cfg.cost>0){
@@ -1040,9 +1041,12 @@ function controls(){
  $('hudHit').hidden=!p;
  if(p)safe=max(0,($('hudHit').getBoundingClientRect().top-app.getBoundingClientRect().top)*W/app.clientWidth-H*.014);
 }
+function resetStick(){
+ joyId=null;steer=null;$('stick').classList.remove('active');
+ $('stick').style.transform='none';$('nub').style.transform='none'
+}
 function clearInput(){
- steer=null;mouse=null;mouseBoost=false;keys.clear();joyId=null;boostId=null;
- $('stick').style.transform='none';$('nub').style.transform='none';$('boost').classList.remove('down');windSound(false);
+ resetStick();mouse=null;keys.clear();windSound(false);
  if(player){player.burst=false;player.aim=player.a}
 }
 function start(){
@@ -1108,7 +1112,7 @@ $('finishBack').onclick=$('back').onclick=menu;
 $('resume').onclick=resume;$('again').onclick=$('play').onclick=start;
 $('help').onclick=()=>{
  $('helpGoal').textContent=money(cfg.goal);
- $('controlsHelp').innerHTML=isTouch()?'Ведите <strong>джойстик</strong> в нужную сторону. Удерживайте молнию для ускорения.':'Направляйте червяка <strong>мышью</strong>. Для ускорения удерживайте левую кнопку, пробел, Shift, W или ↑. Пауза — Esc или P.';
+ $('controlsHelp').innerHTML=isTouch()?'Ведите <strong>джойстик</strong> в нужную сторону. Ускорение доступно с подключённой клавиатурой — пробел, Shift, W или ↑.':'Направляйте червяка <strong>мышью</strong>. Для ускорения удерживайте пробел, Shift, W или ↑. Пауза — Esc или P.';
  $('guide').hidden=false
 };
 $('closeHelp').onclick=$('got').onclick=()=>$('guide').hidden=true;
@@ -1123,7 +1127,7 @@ canvas.onpointerdown=e=>{
   if(e.clientX<app.getBoundingClientRect().left+app.clientWidth*.55&&e.clientY>app.getBoundingClientRect().top+app.clientHeight*.54)beginJoy(e,true);
   return
  }
- if(e.button===0){moveMouse(e);mouseBoost=true;canvas.setPointerCapture(e.pointerId)}
+ if(e.button===0)moveMouse(e)
 };
 let center={};
 function moveJoy(e){
@@ -1136,20 +1140,15 @@ function beginJoy(e,floating=false){
  if(joyId!==null||admin||state!=='playing')return;
  e.preventDefault();joyId=e.pointerId;unlock();
  let el=$('stick'),b=el.getBoundingClientRect();
- center={x:floating?e.clientX:b.left+b.width/2,y:floating?e.clientY:b.top+b.height/2,r:b.width*.285};
+ el.classList.add('active');
+ center={x:floating?e.clientX:b.left+b.width/2,y:floating?e.clientY:b.top+b.height/2,r:b.width*.23};
  if(floating)el.style.transform='translate('+(center.x-b.left-b.width/2)+'px,'+(center.y-b.top-b.height/2)+'px)';
  e.currentTarget.setPointerCapture(e.pointerId);moveJoy(e)
 }
 $('stick').onpointerdown=e=>beginJoy(e);
 window.addEventListener('pointermove',moveJoy);
-$('boost').onpointerdown=e=>{
- if(admin||state!=='playing')return;
- e.preventDefault();unlock();boostId=e.pointerId;$('boost').classList.add('down');$('boost').setPointerCapture(e.pointerId)
-};
 function release(e){
- if(e.pointerType!=='touch')mouseBoost=false;
- if(e.pointerId===joyId){joyId=null;steer=null;$('nub').style.transform='none';$('stick').style.transform='none'}
- if(e.pointerId===boostId){boostId=null;$('boost').classList.remove('down')}
+ if(e.pointerId===joyId)resetStick()
 }
 for(let event of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(event,release);
 let taps=[];
@@ -1171,7 +1170,7 @@ window.addEventListener('keydown',e=>{
  }
 });
 window.addEventListener('keyup',e=>keys.delete(e.code));
-function loseFocus(){clearInput();$('stick').style.transform='none';if(state==='playing'&&!admin)result('pause')}
+function loseFocus(){clearInput();if(state==='playing'&&!admin)result('pause')}
 window.addEventListener('blur',loseFocus);document.addEventListener('visibilitychange',()=>{if(document.hidden)loseFocus()});
 app.addEventListener('contextmenu',e=>{if(!admin)e.preventDefault()});
 // Admin form keeps a draft until Save. Cancelling leaves the live game untouched.
@@ -1206,7 +1205,7 @@ function populate(set){
 }
 function openAdmin(){
  if(state==='dying'||state==='exit')return;
- clearInput();$('stick').style.transform='none';$('guide').hidden=true;
+ clearInput();$('guide').hidden=true;
  admin=true;controls();$('admin').hidden=false;$('quit').hidden=state==='home';populate(cfg);tab(0)
 }
 function closeAdmin(){
